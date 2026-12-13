@@ -1,0 +1,13 @@
+import puppeteer from "puppeteer-core";
+const browser = await puppeteer.launch({ executablePath: "/usr/bin/google-chrome", headless: "new", args: ["--no-sandbox","--hide-scrollbars"], defaultViewport: { width: 400, height: 860, deviceScaleFactor: 2, isMobile: true, hasTouch: true } });
+const page = await browser.newPage();
+await page.goto("http://localhost:4173/", { waitUntil: "networkidle2" });
+await new Promise(r => setTimeout(r, 2200));
+await page.screenshot({ path: "/tmp/shots/mobile-home.png" });
+await page.evaluate(() => { const b = [...document.querySelectorAll("button")].find(x => x.textContent?.includes("Who owes me money")); b && b.click(); });
+await new Promise(r => setTimeout(r, 1500));
+await page.screenshot({ path: "/tmp/shots/mobile-dues.png" });
+await page.evaluate(() => { const b = document.querySelector(".rail-toggle"); b && b.click(); });
+await new Promise(r => setTimeout(r, 700));
+await page.screenshot({ path: "/tmp/shots/mobile-rail.png" });
+await browser.close();
